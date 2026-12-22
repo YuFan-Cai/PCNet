@@ -1,0 +1,30 @@
+{
+  "urban_42.pt": {
+    "backbone_epoch": 47,
+    "backbone_sha256": "1974b1e3d75cd10c338dcad785cc2cad5ab35a1359736847ad14f8c27a68d222",
+    "head_epoch": 7,
+    "head_sha256": "16710703eabc713633b5e4d6c42204cc23798e110584e48e09c47827eb94e0a9",
+    "gate": "dual2"
+  },
+  "urban_43.pt": {
+    "backbone_epoch": 51,
+    "backbone_sha256": "aa38f40c14295ef74d9ab0a0af2f5ba25d1ce69169a48b74e8e36f431ddc1cb8",
+    "head_epoch": 14,
+    "head_sha256": "8fba064c3856dff207784825328faa13c1d8acf6c5a90502e3c85bf943f0fc96",
+    "gate": "dual2"
+  },
+  "siwo_42.pt": {
+    "backbone_epoch": 5,
+    "backbone_sha256": "46bc2ef71309cf63c1ca80511a91493b3163192cbb4206ca79e62305e9a54ae6",
+    "head_epoch": 10,
+    "head_sha256": "d2c3821d22b0a6ae04fb196276db8a4c3e7f691f93c8a19dcc15e7f784a84854",
+    "gate": "dual2"
+  },
+  "siwo_43.pt": {
+    "backbone_epoch": 5,
+    "backbone_sha256": "f13513b9b6ddccd9373bbda887f39f5077d21fe208f6e1feb42b48230bedf5c3",
+    "head_epoch": 25,
+    "head_sha256": "143e3a4967bbba08ed0e4d4291ddbee8564579a9d30512625f2b5ee8c8723d6e",
+    "gate": "dual2"
+  }
+}
