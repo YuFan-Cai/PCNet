@@ -10,7 +10,7 @@ from pcnet import load_model, prepare, distribution_features
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--dataset", required=True, choices=("urban", "siwo"))
@@ -20,7 +20,19 @@ def main():
                         help="Build the CSEF interpolation table for posterior input")
     args = parser.parse_args()
     with np.load(args.input, allow_pickle=False) as sample:
-        if "csef" in sample:
+        names = set(sample.files)
+        if len(names) != len(sample.files):
+            parser.error("Duplicate array names in input NPZ")
+        missing = {"pre_db", "post_db", "gsw"} - names
+        if missing:
+            parser.error("Missing input arrays: " + ", ".join(sorted(missing)))
+        if ("csef" in names) == ("params" in names):
+            parser.error("Provide exactly one of csef or params")
+        if "csef" in names:
+            if "kl" not in names:
+                parser.error("The csef input requires kl")
+            if args.lookup:
+                parser.error("--lookup requires params")
             kl, csef = sample["kl"], sample["csef"]
         else:
             from pcnet.csef import CSEFTable

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the PCNet manuscript and identify the code revision and model seeds you evaluated."
+title: "PCNet for bitemporal SAR flood mapping"
+type: software
+authors:
+  - family-names: Cai
+    given-names: YuFan
+preferred-citation:
+  type: unpublished
+  title: "PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping"
+  authors:
+    - family-names: Cai
+      given-names: YuFan
+    - family-names: Wang
+      given-names: JingYuan
+    - family-names: Huang
+      given-names: YuCheng
+    - family-names: Farda
+      given-names: Nur Mohammad
+    - family-names: Sri Sumantyo
+      given-names: Josaphat Tetuko
+    - family-names: Danoedoro
+      given-names: Projo
+  year: 2026
+  notes: "Author manuscript"

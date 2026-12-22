@@ -1,5 +1,7 @@
 """PCNet for four-look VV/VH flood mapping. Inference only."""
 
+from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from typing import NamedTuple
 
@@ -185,8 +187,17 @@ def load_model(dataset, seed=42, device="cpu"):
     """Load one fitted model. The paper averages metrics over independently fitted models."""
     if dataset not in ("urban", "siwo") or seed not in (42, 43):
         raise ValueError("Use urban or siwo and seed 42 or 43")
-    file = Path(__file__).resolve().parents[1] / "weights" / f"{dataset}_{seed}.pt"
-    state = torch.load(file, weights_only=True, map_location="cpu")
+    directory = Path(__file__).resolve().parents[1] / "weights"
+    name = f"{dataset}_{seed}.pt"
+    entries = (directory / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+    expected = [digest for digest, path in (line.split() for line in entries)
+                if path == "weights/" + name]
+    if len(expected) != 1:
+        raise ValueError(f"Expected exactly one SHA-256 entry for {name}")
+    data = (directory / name).read_bytes()
+    if sha256(data).hexdigest() != expected[0]:
+        raise ValueError(f"SHA-256 mismatch for {name}")
+    state = torch.load(BytesIO(data), weights_only=True, map_location="cpu")
     model = PCNet()
     model.load_state_dict(state, strict=True)
     return model.eval().to(device)
