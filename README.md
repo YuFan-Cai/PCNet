@@ -2,11 +2,24 @@
 
 **PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping**
 
-[Quick start](#quick-start) · [Input format](#predict-one-window) · [Paper experiments](#checkpoints-and-evaluation) · [Citation](#citation) · [Usage](#usage)
+[Preprint with supplement](https://yufan-cai.github.io/papers/PCNet.pdf) · [Quick start](#quick-start) · [Input format](#predict-one-window) · [Paper experiments](#checkpoints-and-evaluation) · [Citation](#citation) · [Reproduction only](#reproduction-only)
 
 PCNet combines changes in measured dual-polarization SAR intensity with two distributional features. Predictive KL measures the overall difference between dates. Signed differences of the cumulative scattering effect function (CSEF) describe how the weights of GIG mixture components shift across intensity thresholds. A consistency branch compares the responses across thresholds and polarizations. A dual-path correction head refines low-confidence predictions using historical water occurrence.
 
 This repository contains the segmentation model, feature normalization, CSEF evaluation, four fitted parameter sets and offline tests. Inference starts from prepared four-look windows with either distributional features or pixelwise GIG posteriors. SAR calibration, co-registration, posterior estimation and training are separate steps.
+
+## Reproduction only
+
+> [!IMPORTANT]
+> **Anyone may read these materials. Use of the code and weights is limited to noncommercial reproduction and verification of the PCNet paper and supplement. Public reports of results must cite the [preprint](https://yufan-cai.github.io/papers/PCNet.pdf).**
+
+### Limited permission
+
+This notice covers the original PCNet code, pretrained weights and documentation to the extent of the rights held by the respective rights holders. Solely to reproduce or verify the reported experiments for noncommercial purposes, you may download a local copy, make necessary local compatibility changes, run inference and evaluation, and report your own findings, including negative results.
+
+Any other use requires **prior written permission** from the relevant rights holders. This includes general research, development of new methods or models, fine-tuning, distillation, redistribution of original or modified code or weights, sublicensing, operational deployment, hosted services, consulting and commercial R&D, even if unpaid or internal. Citation, public availability and publication of the paper grant no further rights.
+
+This notice preserves rights under applicable law, the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (including viewing and forking on GitHub) and existing valid licenses. D4-GIG, third-party software and datasets remain subject to their own terms. To request additional rights, [contact the authors](https://yufan-cai.github.io/#contact) with the revision, materials and proposed use.
 
 ## Quick start
 
@@ -87,7 +100,7 @@ For batched inputs, concatenate corresponding tensors returned by `prepare` alon
 
 Each checkpoint contains only named PyTorch tensors. It combines one 1,824,505-parameter backbone with its 2,298-parameter correction head, including both adaptive gates. Each gate adjusts the log odds by at most 2. [Provenance](weights/provenance.json) records the hashes of the original paired checkpoints. [SHA256SUMS](weights/SHA256SUMS) lists the exported files.
 
-The paper reports the arithmetic mean of the metrics for the two seeds. Each metric uses pooled pixel counts within a dataset. Checkpoint selection and evaluation used the same screened test windows. The scores describe those windows and should not be interpreted as independent estimates on unseen events. Both input profiles depend on the corresponding D4-GIG estimation pipeline. The distribution estimator, raw imagery, GSW rasters and annotations are not bundled.
+For each seed, pool pixel counts across the test windows of one dataset before computing the metrics. Report the arithmetic mean across seeds 42 and 43. The ± values for IoU give the sample standard deviation across the two seeds, in percentage points. Checkpoint selection and evaluation used the same screened test windows. The scores describe those windows and should not be interpreted as independent estimates on unseen events. Both input profiles depend on the corresponding D4-GIG estimation pipeline. The distribution estimator, raw imagery, GSW rasters and annotations are not bundled.
 
 ### Relating the outputs to the paper
 
@@ -96,6 +109,10 @@ The paper reports the arithmetic mean of the metrics for the two seeds. Each met
 | Table I, PCNet w/o head | Threshold `initial` above 0.5 and apply the same GSW exclusion as for `flood`. |
 | Tables I and II, PCNet | Use `flood` from each of the two seeds. Pool pixel counts before calculating each seed's scores. |
 | Fig. 2, PCNet w/o head | Use the uncorrected seed 42 predictions with the GSW exclusion. |
+| Fig. S1, regional flood maps | Mosaic adjacent test windows with the full seed 42 model and a common GSW mask. Count each cell once. |
+| Fig. S2, Hurricane Harvey | Use the full seed 42 model for each date (Kuro Siwo on 29 August 2017 and UrbanSARFloods on 30 August). Compare only the shared footprint with the same GSW mask. |
+
+For Fig. S2, multiply the linear intensities of both Kuro Siwo GRD images by 1.817 for VV and 2.162 for VH before clipping at 5. These factors apply specifically to that case.
 
 The authors checked all 1,000 UrbanSARFloods and 2,000 Kuro Siwo test windows with both seeds on an RTX 2080 Super. With batches of four in the original test order, the corrected TP, FP, FN and TN counts matched the archived counts for all 6,000 window–model pairs. Single-window and other batch sizes can change decisions very close to 0.5. Record the batch size, hardware and software versions when comparing results.
 
@@ -107,13 +124,9 @@ The synthetic example checks the interface. Repeating the full evaluation requir
 
 ## Citation
 
-Please cite the manuscript when referring to PCNet or reporting an evaluation. Include the code revision, dataset and seeds. [Citation metadata](CITATION.cff) is available.
+When publicly reporting results obtained under this permission, you must cite the [PCNet preprint](https://yufan-cai.github.io/papers/PCNet.pdf). Please include the code revision, dataset and seeds so others can compare results. [Citation metadata](CITATION.cff) is available.
 
-YuFan Cai, JingYuan Wang, YuCheng Huang, Nur Mohammad Farda, Josaphat Tetuko Sri Sumantyo, and Projo Danoedoro. *PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping*. Author manuscript, 2026.
-
-## Usage
-
-No separate license is specified here for the code or weights. Contact the rights holders for permission. Citation alone grants no additional rights. Each external dataset and software dependency retains its own terms.
+YuFan Cai, JingYuan Wang, YuCheng Huang, Nur Mohammad Farda, Josaphat Tetuko Sri Sumantyo, and Projo Danoedoro. *PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping*. Author preprint with supplementary material, 2026.
 
 ---
 

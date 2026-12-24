@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the PCNet manuscript and identify the code revision and model seeds you evaluated."
+message: "Public reports of results must cite the PCNet preprint. Please identify the code revision and model seeds you evaluated."
 title: "PCNet for bitemporal SAR flood mapping"
 type: software
 authors:
   - family-names: Cai
     given-names: YuFan
+repository-code: "https://github.com/YuFan-Cai/PCNet"
 preferred-citation:
   type: unpublished
   title: "PCNet: Learning from Pixelwise Distribution Changes for SAR Flood Mapping"
@@ -22,4 +23,5 @@ preferred-citation:
     - family-names: Danoedoro
       given-names: Projo
   year: 2026
-  notes: "Author manuscript"
+  url: "https://yufan-cai.github.io/papers/PCNet.pdf"
+  notes: "Author preprint with supplementary material"
