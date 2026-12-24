@@ -4,6 +4,8 @@
 
 [Preprint with supplement](https://yufan-cai.github.io/papers/PCNet.pdf) · [Quick start](#quick-start) · [Input format](#predict-one-window) · [Paper experiments](#checkpoints-and-evaluation) · [Citation](#citation) · [Reproduction only](#reproduction-only)
 
+This manuscript has been submitted to IEEE Geoscience and Remote Sensing Letters (GRSL) for possible publication. The preprint, code, and model weights may be revised during peer review or in subsequent updates.
+
 PCNet combines changes in measured dual-polarization SAR intensity with two distributional features. Predictive KL measures the overall difference between dates. Signed differences of the cumulative scattering effect function (CSEF) describe how the weights of GIG mixture components shift across intensity thresholds. A consistency branch compares the responses across thresholds and polarizations. A dual-path correction head refines low-confidence predictions using historical water occurrence.
 
 This repository contains the segmentation model, feature normalization, CSEF evaluation, four fitted parameter sets and offline tests. Inference starts from prepared four-look windows with either distributional features or pixelwise GIG posteriors. SAR calibration, co-registration, posterior estimation and training are separate steps.
